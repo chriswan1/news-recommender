@@ -1,0 +1,51 @@
+<!-- TEMP HTML FILE JUST TO TEST FUNCTIONS -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Recommendations</title>
+</head>
+
+<body data-id="Home">
+    <h1>Welcome to Articles</h1>
+    <button onclick="getRecommendations()">Get Recommendations</button>
+    <div id="recommendations">
+        <!-- Recommendations will be displayed here -->
+    </div>
+
+    <script>
+        async function getRecommendations() {
+            const userId = 'user_1'; // Example user ID
+            try {
+                // Make a GET request to the /recommend endpoint
+                const response = await fetch(`http://127.0.0.1:5001/recommend?user_id=${userId}`);
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                const data = await response.json();
+
+                // Display recommendations
+                const recommendationsDiv = document.getElementById('recommendations');
+                recommendationsDiv.innerHTML = ''; // Clear previous recommendations
+
+                if (data.error) {
+                    recommendationsDiv.innerHTML = `<p>Error: ${data.error}</p>`;
+                } else {
+                    data.forEach(rec => {
+                        const articleElement = document.createElement('p');
+                        articleElement.textContent = `Recommended Article ID: ${rec.article_id}, Score: ${rec.score.toFixed(2)}`;
+                        recommendationsDiv.appendChild(articleElement);
+                    });
+                }
+            } catch (error) {
+                console.error('Error fetching recommendations:', error);
+                document.getElementById('recommendations').innerHTML = `<p>Error fetching recommendations: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+
+</html>
