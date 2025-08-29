@@ -34,7 +34,7 @@ db_connection = mysql.connector.connect(
 db_cursor = db_connection.cursor(dictionary=True)
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'your_secret_key'
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'your_secret_key')
 
 # Server-side storage of chat messages
 chat_messages = []

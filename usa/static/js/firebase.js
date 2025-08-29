@@ -5,14 +5,14 @@ import { getFirestore } from 'https://www.gstatic.com/firebasejs/9.0.0/firebase-
 
 // Firebase configuration details
 const firebaseConfig = {
-    apiKey: "AIzaSyDPaHN6EdRx9DdV4SAQFHRFDFrMV8UPsfU",
-    authDomain: "usaglobal-user-db.firebaseapp.com",
-    databaseURL: "https://usaglobal-user-db-default-rtdb.firebaseio.com/",
-    projectId: "usaglobal-user-db",
-    storageBucket: "usaglobal-user-db.appspot.com",
-    messagingSenderId: "459013463832",
-    appId: "1:459013463832:web:8ae026c78fd180d713c86d",
-    measurementId: "G-JQ3RQ29V53"
+    apiKey: process.env.FIREBASE_API_KEY,
+    authDomain: process.env.FIREBASE_AUTH_DOMAIN,
+    databaseURL: process.env.FIREBASE_DATABASE_URL,
+    projectId: process.env.FIREBASE_PROJECT_ID,
+    storageBucket: process.env.FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: process.env.FIREBASE_MESSAGING_SENDER_ID,
+    appId: process.env.FIREBASE_APP_ID,
+    measurementId: process.env.FIREBASE_MEASUREMENT_ID
 };
 
 // Initialize Firebase app
